@@ -163,6 +163,19 @@ active_port() {
     printf '%s' "$HOST_PORT"
   elif is_running "$(container_for_port "$ALT_PORT")"; then
     printf '%s' "$ALT_PORT"
+  elif is_running "$CONTAINER_NAME"; then
+    # 단일 포트 방식으로 실행 중인 기존 컨테이너의 첫 전환을 지원한다.
+    printf '%s' "$HOST_PORT"
+  fi
+}
+
+container_for_previous_port() {
+  port_container="$(container_for_port "$1")"
+
+  if docker inspect "$port_container" >/dev/null 2>&1; then
+    printf '%s' "$port_container"
+  elif docker inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
+    printf '%s' "$CONTAINER_NAME"
   fi
 }
 
@@ -253,14 +266,16 @@ deploy() {
   trap - EXIT HUP INT TERM
 
   if [ -n "$current_port" ]; then
-    previous_container="$(container_for_port "$current_port")"
+    previous_container="$(container_for_previous_port "$current_port")"
 
-    # 이전 워커가 처리 중인 요청이 끝날 때까지 기다린다.
-    # 곧바로 제거하면 아직 살아 있는 워커가 502를 반환한다.
-    sleep "$DRAIN_SECONDS"
+    if [ -n "$previous_container" ]; then
+      # 이전 워커가 처리 중인 요청이 끝날 때까지 기다린다.
+      # 곧바로 제거하면 아직 살아 있는 워커가 502를 반환한다.
+      sleep "$DRAIN_SECONDS"
 
-    docker rm -f "$previous_container" >/dev/null 2>&1 \
-      || printf 'Warning: failed to remove previous container: %s\n' "$previous_container" >&2
+      docker rm -f "$previous_container" >/dev/null 2>&1 \
+        || printf 'Warning: failed to remove previous container: %s\n' "$previous_container" >&2
+    fi
   fi
 
   printf 'Deployment completed: %s (port %s)\n' "$RELEASE_IMAGE" "$target_port"
