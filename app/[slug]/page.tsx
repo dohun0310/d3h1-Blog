@@ -92,7 +92,7 @@ export default async function Post({
               990px"
         className="w-full h-auto"
         fetchPriority="high"
-        priority
+        preload
       />
       <div className="flex flex-col-reverse gap-8
         lg:grid grid-cols-[100px_1fr] gap-x-7"
