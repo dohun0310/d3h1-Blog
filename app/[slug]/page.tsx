@@ -46,7 +46,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      site: siteConfig.url,
+      site: "@dohun0310",
       title,
       description: excerpt,
     },
