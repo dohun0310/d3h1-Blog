@@ -21,6 +21,8 @@ SMOKE_PATHS="${SMOKE_PATHS:-/ /feed.xml}"
 NGINX_CHECK_URL="${NGINX_CHECK_URL:-}"
 # 공개 주소의 호스트 이름을 DNS 대신 이 주소로 연결해 이 호스트의 Nginx에 보낸다.
 NGINX_ADDRESS="${NGINX_ADDRESS:-127.0.0.1}"
+# 이전 컨테이너에 SIGTERM을 보낸 뒤 종료를 기다릴 시간(초)
+STOP_TIMEOUT="${STOP_TIMEOUT:-10}"
 
 if [ "$HOST_PORT" = "$ALT_PORT" ]; then
   printf 'HOST_PORT and ALT_PORT must differ: %s\n' "$HOST_PORT" >&2
@@ -311,6 +313,10 @@ deploy() {
       # 이전 워커가 처리 중인 요청이 끝날 때까지 기다린다.
       # 곧바로 제거하면 아직 살아 있는 워커가 502를 반환한다.
       sleep "$DRAIN_SECONDS"
+
+      # SIGTERM으로 먼저 멈춰 처리 중인 요청을 마무리할 시간을 준다.
+      docker stop -t "$STOP_TIMEOUT" "$previous_container" >/dev/null 2>&1 \
+        || printf 'Warning: failed to stop previous container: %s\n' "$previous_container" >&2
 
       docker rm -f "$previous_container" >/dev/null 2>&1 \
         || printf 'Warning: failed to remove previous container: %s\n' "$previous_container" >&2
