@@ -4,6 +4,11 @@ import createMDX from "@next/mdx"
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  // 모든 글은 빌드 때 정적으로 만들어지므로 런타임에는 posts 원본을 읽지 않는다.
+  // lib/utils/post.ts가 process.cwd() 기준으로 posts를 읽어서 파일 추적에 posts 전체가 들어가므로 제외한다.
+  outputFileTracingExcludes: {
+    "/**": ["./posts/**/*"],
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
