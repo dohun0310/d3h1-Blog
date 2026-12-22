@@ -4,6 +4,7 @@ import createMDX from "@next/mdx"
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
     // 카드가 가장 넓게 렌더되는 경우는 1열 배치의 990px이다.
