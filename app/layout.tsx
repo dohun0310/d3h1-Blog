@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import Header from "@/components/header";
 import Search from "@/components/search/dialog";
 import Footer from "@/components/footer";
@@ -7,14 +6,9 @@ import JsonLd from "@/components/json-ld";
 import { SearchProvider } from "@/lib/contexts/search";
 import { siteConfig, authorName } from "@/lib/data/site";
 import { buildSiteJsonLd } from "@/lib/utils/jsonLd";
+// 전체 가변 글꼴(약 2MB) 대신 unicode-range로 나눈 파일 중 페이지에 쓰인 글자의 파일만 받는다.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-
-const pretendard = localFont({
-  src: "../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
-  display: "swap",
-  weight: "45 920",
-  variable: "--font-pretendard",
-})
 
 export const metadata: Metadata = {
   title: {
@@ -65,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ko" className={pretendard.variable}>
+    <html lang="ko">
       <head>
         <link
           rel="alternate"
