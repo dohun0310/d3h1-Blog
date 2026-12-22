@@ -26,7 +26,7 @@ export async function generateMetadata({
   slug: string
 }> }): Promise<Metadata> {
   const { slug } = await params;
-  const { title, teaser, excerpt, date, category } = await getPostSummary(slug);
+  const { title, excerpt, date, category } = await getPostSummary(slug);
 
   return {
     title,
@@ -43,18 +43,12 @@ export async function generateMetadata({
       publishedTime: date,
       authors: [authorName],
       section: category,
-      images: [{
-        url: teaser.src,
-      }],
     },
     twitter: {
       card: "summary_large_image",
       site: siteConfig.url,
       title,
       description: excerpt,
-      images: [{
-        url: teaser.src,
-      }],
     },
   };
 }
