@@ -14,6 +14,20 @@ const nextConfig: NextConfig = {
     // 이미지가 변경됐을 때 이전 변환 결과와 충돌하지 않는다.
     minimumCacheTTL: 31536000
   },
+  // HSTS는 TLS를 처리하는 호스트 Nginx에서 보낸다.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // 다른 사이트가 이 블로그를 iframe으로 넣지 못하게 한다. 댓글(giscus) iframe은 이 블로그가 넣는 쪽이라 영향이 없다.
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ];
+  },
   pageExtensions: ["ts", "tsx", "mdx"]
 };
 
