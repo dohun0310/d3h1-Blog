@@ -116,14 +116,13 @@ pipeline {
                 environment name: 'DEPLOY_TARGET', value: 'false'
             }
             steps {
-                withCredentials([file(credentialsId: env.APP_ENV_CREDENTIALS_ID, variable: 'APP_ENV_FILE')]) {
-                    sh '''
-                        set -eu
-                        RELEASE_IMAGE="${IMAGE_NAME}:${RELEASE_TAG}" \
-                        CANDIDATE_NAME="${CONTAINER_NAME}-candidate-${DOCKER_BUILD_TAG}" \
-                        ./scripts/deploy-container.sh smoke
-                    '''
-                }
+                // 스모크 테스트는 응답 상태만 확인하므로 배포하지 않는 브랜치에는 운영 env 파일을 넘기지 않는다.
+                sh '''
+                    set -eu
+                    RELEASE_IMAGE="${IMAGE_NAME}:${RELEASE_TAG}" \
+                    CANDIDATE_NAME="${CONTAINER_NAME}-candidate-${DOCKER_BUILD_TAG}" \
+                    ./scripts/deploy-container.sh smoke
+                '''
             }
         }
 
