@@ -1,6 +1,6 @@
 import { Icon } from "@dohun0310/components/icon";
-import { buttonClassName } from "@/components/ui/button";
-import { cn } from "@/lib/utils/cn";
+import { Button } from "@dohun0310/components/button";
+import { blogButtonProps } from "@/lib/utils/button";
 import { siteConfig } from "@/lib/data/site";
 
 export default function Footer() {
@@ -11,19 +11,23 @@ export default function Footer() {
     >
       <div className="w-full flex items-center justify-center gap-4 lg:justify-between">
         {siteConfig.socials.map((link) => (
-          <a
+          <Button
             key={link.name}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={link.name}
-            className={cn(buttonClassName({ size: "small", variant: "linear" }), "p-2")}
+            asChild
+            {...blogButtonProps({ size: "small", variant: "linear", className: "p-2" })}
           >
-            <Icon
-              name={link.name}
-              className="size-5"
-            />
-          </a>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.name}
+            >
+              <Icon
+                name={link.name}
+                className="size-5"
+              />
+            </a>
+          </Button>
         ))}
       </div>
       <div className="w-full max-w-80 md:max-w-40

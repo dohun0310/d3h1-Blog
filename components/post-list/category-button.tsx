@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { buttonClassName } from "@/components/ui/button";
+import { Button } from "@dohun0310/components/button";
+import { blogButtonProps } from "@/lib/utils/button";
 
 export interface CategoryOption {
   slug: string;
@@ -14,14 +15,16 @@ export default function CategoryButton({
   selected: boolean;
 }) {
   return (
-    <Link
-      href={option.slug ? `/category/${option.slug}` : "/"}
-      className={buttonClassName({
+    <Button
+      asChild
+      {...blogButtonProps({
         size: "medium",
         variant: selected ? "filled" : "linear",
       })}
     >
-      {option.label}
-    </Link>
+      <Link href={option.slug ? `/category/${option.slug}` : "/"}>
+        {option.label}
+      </Link>
+    </Button>
   );
 }

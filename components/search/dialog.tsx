@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Icon } from "@dohun0310/components/icon";
-import Button from "@/components/ui/button";
+import { Button } from "@dohun0310/components/button";
+import { blogButtonProps } from "@/lib/utils/button";
 import PostCard from "@/components/post-card";
 import type { SearchIndexEntry } from "@/lib/types/post";
 import useSearchDialog from "@/lib/hooks/use-search";
@@ -117,7 +118,7 @@ export default function Search() {
             <p className="text-xs lg:text-sm text-center">
               문제가 발생했습니다
             </p>
-            <Button size="small" onClick={loadDocs}>
+            <Button onClick={loadDocs} {...blogButtonProps({ size: "small" })}>
               다시 시도
             </Button>
           </div>
@@ -148,8 +149,8 @@ export default function Search() {
                     border-t border-gray-100 dark:border-gray-800"
                   >
                     <Button
-                      size="medium"
                       onClick={handleLoadMore}
+                      {...blogButtonProps({ size: "medium" })}
                     >
                       더보기
                     </Button>
