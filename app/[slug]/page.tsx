@@ -82,7 +82,8 @@ export default async function Post({
         src={teaser}
         alt={`${title} 티저 사진`}
         sizes="(max-width: 674px) 100vw,
-              70vw"
+              (max-width: 1310px) calc(100vw - 320px),
+              990px"
         className="w-full h-auto"
         fetchPriority="high"
         priority

@@ -161,7 +161,9 @@ const components: MDXComponents = {
         src={src}
         alt={alt ?? ""}
         sizes="(max-width: 674px) 100vw,
-              70vw"
+              (max-width: 964px) calc(100vw - 320px),
+              (max-width: 1310px) calc(100vw - 448px),
+              862px"
         className="w-full h-auto"
         fetchPriority="low"
         {...props}
