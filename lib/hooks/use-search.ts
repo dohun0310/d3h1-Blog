@@ -8,7 +8,6 @@ import { useSearch } from "@/lib/contexts/search";
 export default function useSearchDialog(summaries: SearchIndexEntry[]) {
   const router = useRouter();
 
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const isKeyboardNav = useRef(false);
@@ -33,19 +32,6 @@ export default function useSearchDialog(summaries: SearchIndexEntry[]) {
   const displayedPosts = filteredPosts.slice(0, displayCount);
   const hasMore = filteredPosts.length > displayCount;
 
-  // dialog 열기/닫기 관리
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (isOpen) {
-      dialog.showModal();
-      inputRef.current?.focus();
-    } else {
-      dialog.close();
-    }
-  }, [isOpen]);
-
   const handleClose = useCallback(() => {
     closeSearch();
     setSearchKeyword("");
@@ -64,31 +50,12 @@ export default function useSearchDialog(summaries: SearchIndexEntry[]) {
     handleClose();
   }, [router, handleClose]);
 
-  // 배경 클릭 시 닫기
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (e.target === dialog) {
-        handleClose();
-      }
-    };
-
-    dialog.addEventListener("click", handleClickOutside);
-    return () => dialog.removeEventListener("click", handleClickOutside);
-  }, [handleClose]);
-
-  // 키보드 네비게이션
+  // 키보드 네비게이션 (ESC로 닫기는 Dialog가 처리)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
 
       switch (e.key) {
-        case "Escape":
-          e.preventDefault();
-          handleClose();
-          break;
         case "ArrowDown":
           e.preventDefault();
           isKeyboardNav.current = true;
@@ -112,7 +79,7 @@ export default function useSearchDialog(summaries: SearchIndexEntry[]) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, displayedPosts, selectedIndex, handleClose, navigateToPost]);
+  }, [isOpen, displayedPosts, selectedIndex, navigateToPost]);
 
   // 선택된 항목이 화면에 보이도록 스크롤
   useEffect(() => {
@@ -135,7 +102,6 @@ export default function useSearchDialog(summaries: SearchIndexEntry[]) {
   };
 
   return {
-    dialogRef,
     inputRef,
     itemRefs,
     searchKeyword,

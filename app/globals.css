@@ -56,8 +56,9 @@
   --animate-slide: slide 0.3s ease-out;
 }
 
-html:has(dialog[open]),
-body:has(dialog[open]) {
+/* 검색 다이얼로그가 열려 있는 동안 html까지 스크롤을 막는다. Radix는 body에만 overflow: hidden을 건다. */
+html:has([data-slot="dialog-content"]),
+body:has([data-slot="dialog-content"]) {
   overflow: hidden;
 }
 

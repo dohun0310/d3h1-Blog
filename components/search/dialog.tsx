@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Icon } from "@dohun0310/components/icon";
+import { Dialog, DialogContent, DialogTitle } from "@dohun0310/components/dialog";
 import { Button } from "@dohun0310/components/button";
 import { blogButtonProps } from "@/lib/utils/button";
 import PostCard from "@/components/post-card";
@@ -51,7 +52,6 @@ export default function Search() {
   }, [isOpen, loadState, loadDocs]);
 
   const {
-    dialogRef,
     inputRef,
     itemRefs,
     searchKeyword,
@@ -66,28 +66,28 @@ export default function Search() {
     navigateToPost,
   } = useSearchDialog(docs);
 
-  // dialog 닫힐 때 처리
-  const handleCancel = (e: React.FormEvent<HTMLDialogElement>) => {
-    e.preventDefault();
-    handleClose();
-  }
+  // ESC, 배경 클릭으로 닫힐 때 처리
+  const handleOpenChange = (open: boolean) => {
+    if (!open) handleClose();
+  };
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="w-full h-full p-0
-        border-none bg-transparent
-        backdrop:bg-background/80
-        transition-colors duration-300"
-      onCancel={handleCancel}
-      onMouseMove={handleMouseMove}
-    >
-      <div className="w-[95vw] lg:w-[90vw] max-w-160 fixed
-        top-1/10 lg:top-1/5 left-1/2 -translate-x-1/2
-        bg-background text-foreground rounded-xl
-        border border-gray-100 dark:border-gray-800
-        animate-slide shadow-xl overflow-hidden"
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+      <DialogContent
+        showCloseButton={false}
+        aria-describedby={undefined}
+        // 열리면 검색어 입력란에 바로 포커스
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          inputRef.current?.focus();
+        }}
+        onMouseMove={handleMouseMove}
+        className="block w-[95vw] lg:w-[90vw] max-w-160 sm:max-w-160
+          top-1/10 lg:top-1/5 left-1/2 -translate-x-1/2 translate-y-0
+          gap-0 p-0 text-foreground overflow-hidden
+          data-[state=open]:animate-slide data-[state=closed]:animate-none!"
       >
+        <DialogTitle className="sr-only">검색</DialogTitle>
         <div className="flex items-center gap-3 p-4
           border-b border-gray-100 dark:border-gray-800"
         >
@@ -189,7 +189,7 @@ export default function Search() {
             <span>닫기</span>
           </div>
         </div>
-      </div>
-    </dialog>
+      </DialogContent>
+    </Dialog>
   );
 }
