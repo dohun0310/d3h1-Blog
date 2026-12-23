@@ -4,6 +4,7 @@ import createMDX from "@next/mdx"
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
     // 카드가 가장 넓게 렌더되는 경우는 1열 배치의 990px이다.
@@ -12,6 +13,20 @@ const nextConfig: NextConfig = {
     // 정적 import의 파일명은 내용 해시를 포함하므로 장기 캐시해도
     // 이미지가 변경됐을 때 이전 변환 결과와 충돌하지 않는다.
     minimumCacheTTL: 31536000
+  },
+  // HSTS는 TLS를 처리하는 호스트 Nginx에서 보낸다.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // 다른 사이트가 이 블로그를 iframe으로 넣지 못하게 한다. 댓글(giscus) iframe은 이 블로그가 넣는 쪽이라 영향이 없다.
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ];
   },
   pageExtensions: ["ts", "tsx", "mdx"]
 };
