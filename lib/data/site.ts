@@ -1,4 +1,4 @@
-import type { IconName } from "@/components/ui/icon";
+import type { IconName } from "@dohun0310/components/icon";
 
 export interface SocialLink {
   name: IconName;

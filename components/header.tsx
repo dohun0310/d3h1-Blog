@@ -1,8 +1,8 @@
 "use client"
 
 import Link from "next/link";
-import Logo from "@/components/ui/logo";
-import Icon from "@/components/ui/icon";
+import { Logo } from "@dohun0310/components/logo";
+import { Icon } from "@dohun0310/components/icon";
 import { buttonClassName } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 import { useSearch } from "@/lib/contexts/search";
@@ -23,7 +23,7 @@ export default function Header() {
           href="/"
           aria-label="logo"
         >
-          <Logo size={36} />
+          <Logo className="h-9" />
         </Link>
         <button
           onClick={openSearch}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@dohun0310/components/icon";
 import Button from "@/components/ui/button";
 import PostCard from "@/components/post-card";
 import type { SearchIndexEntry } from "@/lib/types/post";
@@ -91,8 +91,8 @@ export default function Search() {
           border-b border-gray-100 dark:border-gray-800"
         >
           <Icon
-            size={20}
             name="search"
+            className="size-5"
           />
           <input
             ref={inputRef}

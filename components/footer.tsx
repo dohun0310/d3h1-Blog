@@ -1,4 +1,4 @@
-import Icon from "@/components/ui/icon";
+import { Icon } from "@dohun0310/components/icon";
 import { buttonClassName } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 import { siteConfig } from "@/lib/data/site";
@@ -21,7 +21,7 @@ export default function Footer() {
           >
             <Icon
               name={link.name}
-              size={20}
+              className="size-5"
             />
           </a>
         ))}
