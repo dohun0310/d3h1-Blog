@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Button from "@/components/ui/button";
+import { Button } from "@dohun0310/components/button";
+import { blogButtonProps } from "@/lib/utils/button";
 
 export default function Error({
   error,
@@ -24,7 +25,7 @@ export default function Error({
       <p className="text-sm lg:text-base mt-4">
         맞는 페이지에 오셨는데, 잠시 문제가 생겼나 봐요.
       </p>
-      <Button size="medium" onClick={reset} className="w-fit">
+      <Button onClick={reset} {...blogButtonProps({ size: "medium", className: "w-fit" })}>
         다시 시도
       </Button>
     </div>
