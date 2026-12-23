@@ -108,6 +108,7 @@ pipeline {
                                 ALT_PORT="${ALT_PORT}" \
                                 CONTAINER_NAME="${CONTAINER_NAME}" \
                                 NGINX_SERVICE="${CONTAINER_NAME}" \
+                                NGINX_CHECK_URL="https://${DEPLOY_URL}/" \
                                 ./scripts/deploy-container.sh deploy
                             '''
                         }

@@ -17,6 +17,12 @@ HEALTH_INTERVAL="${HEALTH_INTERVAL:-2}"
 DRAIN_SECONDS="${DRAIN_SECONDS:-10}"
 # 스모크 테스트에서 실제 응답을 확인할 경로 목록(공백으로 구분)
 SMOKE_PATHS="${SMOKE_PATHS:-/ /feed.xml}"
+# 전환한 뒤 Nginx를 거쳐 한 번 요청할 공개 주소. 비어 있으면 이 확인을 건너뛴다.
+NGINX_CHECK_URL="${NGINX_CHECK_URL:-}"
+# 공개 주소의 호스트 이름을 DNS 대신 이 주소로 연결해 이 호스트의 Nginx에 보낸다.
+NGINX_ADDRESS="${NGINX_ADDRESS:-127.0.0.1}"
+# 이전 컨테이너에 SIGTERM을 보낸 뒤 종료를 기다릴 시간(초)
+STOP_TIMEOUT="${STOP_TIMEOUT:-10}"
 
 if [ "$HOST_PORT" = "$ALT_PORT" ]; then
   printf 'HOST_PORT and ALT_PORT must differ: %s\n' "$HOST_PORT" >&2
@@ -194,6 +200,30 @@ switch_upstream() {
   $SWITCH_COMMAND "$NGINX_SERVICE" "$1"
 }
 
+# 공개 주소가 Nginx를 거쳐 2xx로 응답하는지 확인한다.
+# reload 직후에는 이전 워커가 응답할 수 있으므로 몇 번 다시 시도한다.
+check_through_nginx() {
+  if [ -z "$NGINX_CHECK_URL" ]; then
+    return 0
+  fi
+
+  attempt=1
+
+  while [ "$attempt" -le 5 ]; do
+    if curl --silent --show-error --fail --output /dev/null --max-time 10 \
+      --connect-to "::${NGINX_ADDRESS}:" "$NGINX_CHECK_URL"; then
+      printf 'Nginx check passed: %s\n' "$NGINX_CHECK_URL"
+      return 0
+    fi
+
+    sleep 1
+    attempt=$((attempt + 1))
+  done
+
+  printf 'Nginx check failed: %s\n' "$NGINX_CHECK_URL" >&2
+  return 1
+}
+
 # 중단된 배포의 후보를 정리한다.
 # 전환을 시도한 뒤라면 upstream 파일을 다시 읽는다. 파일이 이미 후보를 가리키면
 # Nginx도 후보로 요청을 보내고 있으므로 후보를 지우지 않는다.
@@ -272,6 +302,17 @@ deploy() {
     return 1
   fi
 
+  # Nginx를 거친 요청이 실패하면 이전 포트가 살아 있을 때 되돌린다.
+  # 되돌리지 못하면 upstream이 후보를 가리키므로 종료 처리기가 후보를 남긴다.
+  if ! check_through_nginx; then
+    if [ -n "$current_port" ] && port_answers "$current_port"; then
+      printf 'Switching back to port %s\n' "$current_port" >&2
+      switch_upstream "$current_port" || true
+    fi
+
+    return 1
+  fi
+
   deployment_complete=true
   trap - EXIT HUP INT TERM
 
@@ -282,6 +323,10 @@ deploy() {
       # 이전 워커가 처리 중인 요청이 끝날 때까지 기다린다.
       # 곧바로 제거하면 아직 살아 있는 워커가 502를 반환한다.
       sleep "$DRAIN_SECONDS"
+
+      # SIGTERM으로 먼저 멈춰 처리 중인 요청을 마무리할 시간을 준다.
+      docker stop -t "$STOP_TIMEOUT" "$previous_container" >/dev/null 2>&1 \
+        || printf 'Warning: failed to stop previous container: %s\n' "$previous_container" >&2
 
       docker rm -f "$previous_container" >/dev/null 2>&1 \
         || printf 'Warning: failed to remove previous container: %s\n' "$previous_container" >&2
