@@ -2195,6 +2195,7 @@ __metadata:
     rehype-pretty-code: "npm:^0.14.6"
     rehype-slug: "npm:^6.0.0"
     remark-gfm: "npm:^4.0.1"
+    sharp: "npm:^0.35.6"
     shiki: "npm:^4.6.1"
     tailwind-merge: "npm:^3.7.3"
     tailwindcss: "npm:^4.3.5"

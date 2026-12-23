@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: siteConfig.url,
+    site: "@dohun0310",
     title: {
       template: `%s | ${siteConfig.name}`,
       default: siteConfig.name,
