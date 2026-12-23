@@ -116,14 +116,13 @@ pipeline {
                 environment name: 'DEPLOY_TARGET', value: 'false'
             }
             steps {
-                withCredentials([file(credentialsId: env.APP_ENV_CREDENTIALS_ID, variable: 'APP_ENV_FILE')]) {
-                    sh '''
-                        set -eu
-                        RELEASE_IMAGE="${IMAGE_NAME}:${RELEASE_TAG}" \
-                        CANDIDATE_NAME="${CONTAINER_NAME}-candidate-${DOCKER_BUILD_TAG}" \
-                        ./scripts/deploy-container.sh smoke
-                    '''
-                }
+                // 스모크 테스트는 응답 상태만 확인하므로 배포하지 않는 브랜치에는 운영 env 파일을 넘기지 않는다.
+                sh '''
+                    set -eu
+                    RELEASE_IMAGE="${IMAGE_NAME}:${RELEASE_TAG}" \
+                    CANDIDATE_NAME="${CONTAINER_NAME}-candidate-${DOCKER_BUILD_TAG}" \
+                    ./scripts/deploy-container.sh smoke
+                '''
             }
         }
 
@@ -188,10 +187,13 @@ Build: ${env.BUILD_URL}"""
                                 returnStatus: true,
                                 script: '''
                                     set +x
-                                    curl --silent --show-error --fail --max-time 10 --output /dev/null \
-                                        --data-urlencode "chat_id=${TELEGRAM_ID}" \
-                                        --data-urlencode "text=${TELEGRAM_MESSAGE}" \
-                                        "${TELEGRAM_API_BASE:-https://api.telegram.org}/bot${TELEGRAM_TOKEN}/sendMessage"
+                                    # 토큰이 든 주소는 셸 내장 printf로 curl 설정 파일 형식으로 만들어 stdin으로 넘긴다.
+                                    # 명령 인자에 넣으면 실행 중에 /proc/<pid>/cmdline에서 보인다.
+                                    printf 'url = "https://api.telegram.org/bot%s/sendMessage"\\n' "${TELEGRAM_TOKEN}" \
+                                        | curl --silent --show-error --fail --max-time 10 --output /dev/null \
+                                            --config - \
+                                            --data-urlencode "chat_id=${TELEGRAM_ID}" \
+                                            --data-urlencode "text=${TELEGRAM_MESSAGE}"
                                 '''
                             )
 
