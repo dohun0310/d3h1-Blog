@@ -27,6 +27,12 @@ const DEFAULT_CARD_SIZES = "(min-width: 60.25rem) 487px, 100vw";
 // 검색 결과 썸네일은 40px(lg 이상 48px) 고정이다.
 const COMPACT_CARD_SIZES = "(min-width: 60.25rem) 48px, 40px";
 
+// next/image는 클라이언트 컴포넌트라 StaticImageData를 그대로 넘기면 쓰지 않는 blurDataURL까지
+// HTML에 직렬화된다. 크기는 width와 height로 따로 넘기므로 이미지 경로만 넘긴다.
+function teaserSrc(teaser: PostCardPost["teaser"]): string {
+  return typeof teaser === "string" ? teaser : teaser.src;
+}
+
 function DefaultPostCard({
   post,
   preload,
@@ -44,7 +50,7 @@ function DefaultPostCard({
           hover:p-2 hover:-m-2 hover:rounded-2xl hover:bg-foreground/5"
       >
         <Image
-          src={post.teaser}
+          src={teaserSrc(post.teaser)}
           alt={post.title}
           width={640}
           height={360}
@@ -72,7 +78,7 @@ function CompactPostCard({
   return (
     <>
       <Image
-        src={post.teaser}
+        src={teaserSrc(post.teaser)}
         alt={post.title}
         width={480}
         height={480}

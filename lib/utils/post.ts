@@ -27,6 +27,17 @@ export async function loadPost(slug: string): Promise<Post> {
   return { slug, Content, ...(meta as PostMeta) };
 }
 
+// meta.teaser로 import한 원본 이미지의 파일 경로 (공유 이미지 생성용)
+// 빌드 결과의 StaticImageData에는 원본 경로가 남지 않으므로 MDX의 import 문에서 읽는다.
+export async function readTeaserPath(slug: string): Promise<string> {
+  const raw = await readFile(path.join(POSTS_DIR, slug, "post.mdx"), "utf-8");
+  const match = raw.match(/^import\s+teaser\s+from\s+["'](\.\/[^"']+)["'];?\s*$/m);
+  if (!match) {
+    throw new Error(`[${slug}] post.mdx에서 \`import teaser from "./..."\` 문을 찾지 못했습니다`);
+  }
+  return path.join(POSTS_DIR, slug, match[1]);
+}
+
 // 원문 → 플레인 텍스트/발췌 (검색·미리보기용)
 export async function readPostSummary(post: Post): Promise<PostSummary> {
   const raw = await readFile(path.join(POSTS_DIR, post.slug, "post.mdx"), "utf-8");

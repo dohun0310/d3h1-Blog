@@ -1,4 +1,4 @@
-import type { IconName } from "@/components/ui/icon";
+import type { IconName } from "@dohun0310/components/icon";
 
 export interface SocialLink {
   name: IconName;
@@ -21,6 +21,12 @@ export interface SiteConfig {
     category: string;
     categoryId: string;
   };
+}
+
+// next build에서 DEPLOY_URL이 없으면 canonical, sitemap, RSS가 localhost 주소로 만들어지므로 빌드를 중단한다.
+// next dev와 빌드 이후의 서버 실행은 기존처럼 localhost 주소를 기본값으로 쓴다.
+if (!process.env.DEPLOY_URL && process.env.NEXT_PHASE === "phase-production-build") {
+  throw new Error("DEPLOY_URL 환경 변수가 없습니다. 배포할 도메인(예: blog.d3h1.com)을 지정한 뒤 다시 빌드하세요.");
 }
 
 const url = process.env.DEPLOY_URL

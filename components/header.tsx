@@ -1,10 +1,10 @@
 "use client"
 
 import Link from "next/link";
-import Logo from "@/components/ui/logo";
-import Icon from "@/components/ui/icon";
-import { buttonClassName } from "@/components/ui/button";
-import { cn } from "@/lib/utils/cn";
+import { Logo } from "@dohun0310/components/logo";
+import { Icon } from "@dohun0310/components/icon";
+import { Button } from "@dohun0310/components/button";
+import { blogButtonProps } from "@/lib/utils/button";
 import { useSearch } from "@/lib/contexts/search";
 
 export default function Header() {
@@ -23,12 +23,15 @@ export default function Header() {
           href="/"
           aria-label="logo"
         >
-          <Logo size={36} />
+          <Logo className="h-9" />
         </Link>
-        <button
+        <Button
           onClick={openSearch}
-          className={cn(buttonClassName({ size: "small", variant: "linear" }),
-            "lg:w-78 justify-start border-0 lg:border lg:border-gray-100 p-1 lg:py-2 lg:px-4")}
+          {...blogButtonProps({
+            size: "small",
+            variant: "linear",
+            className: "lg:w-78 justify-start border-0 lg:border p-1 lg:py-2 lg:px-4",
+          })}
           aria-label="search"
         >
           <Icon
@@ -40,7 +43,7 @@ export default function Header() {
           ">
             검색...
           </p>
-        </button>
+        </Button>
       </div>
     </header>
   );

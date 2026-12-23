@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types"
 import type { ComponentPropsWithoutRef } from "react"
 import Image, { type StaticImageData } from "next/image"
-import Icon from "@/components/ui/icon"
+import { Icon } from "@dohun0310/components/icon"
 
 type HeadingProps = ComponentPropsWithoutRef<"h1">;
 
@@ -18,7 +18,7 @@ function HeadingAnchor({ id }: { id?: string }) {
         opacity-0 transition-opacity duration-200
         group-hover:opacity-100 focus-visible:opacity-100"
     >
-      <Icon name="link" size={20} />
+      <Icon name="link" className="size-5" />
     </a>
   );
 }
@@ -161,7 +161,9 @@ const components: MDXComponents = {
         src={src}
         alt={alt ?? ""}
         sizes="(max-width: 674px) 100vw,
-              70vw"
+              (max-width: 964px) calc(100vw - 320px),
+              (max-width: 1310px) calc(100vw - 448px),
+              862px"
         className="w-full h-auto"
         fetchPriority="low"
         {...props}

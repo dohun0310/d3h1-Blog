@@ -1,4 +1,5 @@
-FROM node:26-bookworm-slim AS base
+# node:26-bookworm-slim (2026-12-22에 확인한 digest로 고정)
+FROM node@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS base
 # Node.js 25부터 Corepack이 기본 포함되지 않으므로 yarn을 실행하는 단계를 위해 직접 설치한다.
 RUN npm install -g corepack@0.37.0
 
@@ -18,7 +19,8 @@ ARG DEPLOY_URL
 ENV DEPLOY_URL=${DEPLOY_URL}
 RUN corepack yarn build
 
-FROM node:26-bookworm-slim AS runner
+# node:26-bookworm-slim (2026-12-22에 확인한 digest로 고정)
+FROM node@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \

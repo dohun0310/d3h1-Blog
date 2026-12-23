@@ -12,6 +12,8 @@
 # next.js
 /.next/
 /out/
+# next dev가 프로젝트 루트에 만드는 AI 에이전트용 안내 파일
+/AGENTS.md
 
 # production
 /build
