@@ -31,13 +31,6 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
-      {
-        // giscus는 댓글 테마 CSS를 crossorigin="anonymous"로 불러오므로 giscus.app의 요청을 허용한다.
-        source: "/giscus.css",
-        headers: [
-          { key: "Access-Control-Allow-Origin", value: "https://giscus.app" },
-        ],
-      },
     ];
   },
   pageExtensions: ["ts", "tsx", "mdx"]
