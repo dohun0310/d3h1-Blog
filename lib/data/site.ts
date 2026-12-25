@@ -36,7 +36,7 @@ const url = process.env.DEPLOY_URL
 export const siteConfig: SiteConfig = {
   url: url,
   name: "d3h1 Blog",
-  description: "새로운 것을 즐기고, 변화를 만들고",
+  description: "직접 만들어 보고 써 본 것들을 적습니다",
   author: {
     firstName: "도훈",
     lastName: "김",
