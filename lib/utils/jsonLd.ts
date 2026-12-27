@@ -23,7 +23,7 @@ export function buildSiteJsonLd(): object {
         "@id": PERSON_ID,
         name: authorName,
         url: siteConfig.url,
-        image: `${siteConfig.url}/profile.png`,
+        image: `${siteConfig.url}/profile.jpg`,
         sameAs: siteConfig.socials.map((social) => social.href),
       },
     ],
