@@ -17,7 +17,7 @@ export default function AuthorCard({
       lg:flex-col lg:items-start lg:gap-2"
     >
       <Image
-        src="/profile.png"
+        src="/profile.jpg"
         alt="d3h1 Profile Image"
         width={128}
         height={128}
