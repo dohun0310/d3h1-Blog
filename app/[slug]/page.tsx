@@ -89,7 +89,7 @@ export default async function Post({
         preload
       />
       <div className="flex flex-col-reverse gap-8
-        lg:grid grid-cols-[100px_1fr] gap-x-7"
+        lg:grid grid-cols-[100px_minmax(0,1fr)] gap-x-7"
       >
         <AuthorCard date={date} category={category} />
         <div className="w-full max-w-full lg:max-w-217.5
