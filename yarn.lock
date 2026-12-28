@@ -246,9 +246,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@dohun0310/components@npm:^0.1.1":
-  version: 0.1.1
-  resolution: "@dohun0310/components@npm:0.1.1"
+"@dohun0310/components@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "@dohun0310/components@npm:0.3.0"
   dependencies:
     "@base-ui/react": "npm:^1.10.0"
     "@shadcn/react": "npm:^0.3.1"
@@ -277,7 +277,7 @@ __metadata:
       optional: true
     sonner:
       optional: true
-  checksum: 10c0/03016d7d0160f983d2f4ee46e08c4c9859cec255d2af78f2ca8e4ceac9ead7029da3df163477e81e0b647fc22a5d67ef2cc5ca4c5dcbb7d0be6a45d17b749bf4
+  checksum: 10c0/8a74fd5f75efa2551dd7bb67a857d53b0ab0980e13f11e25a99fa7fe59e64ed22d540fe64e742cc0a984fa10c81ace8a80ca5758f1be3e7f1395c42d3ebdc79f
   languageName: node
   linkType: hard
 
@@ -3636,7 +3636,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "d3h1-blog@workspace:."
   dependencies:
-    "@dohun0310/components": "npm:^0.1.1"
+    "@dohun0310/components": "npm:^0.3.0"
     "@giscus/react": "npm:^3.1.0"
     "@mdx-js/loader": "npm:^3.1.1"
     "@mdx-js/react": "npm:^3.1.1"
