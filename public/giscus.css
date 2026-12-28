@@ -87,10 +87,10 @@ main {
   --color-neutral-muted: rgb(21 21 21 / 8%);
 
   /* 강조색은 블로그의 포커스 색(purple-600) */
-  --color-accent-fg: #7e35db;
-  --color-accent-emphasis: #7e35db;
-  --color-accent-muted: rgb(126 53 219 / 40%);
-  --color-accent-subtle: #f7f1ff;
+  --color-accent-fg: #744eaa;
+  --color-accent-emphasis: #744eaa;
+  --color-accent-muted: rgb(116 78 170 / 40%);
+  --color-accent-subtle: #f5f2fc;
   --color-success-fg: #299344;
   --color-attention-fg: #d47622;
   --color-attention-muted: rgb(235 139 49 / 40%);
@@ -100,7 +100,7 @@ main {
   --color-danger-subtle: #fff5f5;
   --color-primer-shadow-inset: 0 0 transparent;
   --color-scale-gray-1: #e8e8e8;
-  --color-scale-blue-1: #ece2ff;
+  --color-scale-blue-1: #ebe4f7;
 
   /*! Extensions from @primer/css/alerts/flash.scss */
   --color-social-reaction-bg-hover: var(--color-scale-gray-1);
@@ -183,10 +183,10 @@ main .gsc-loading-image {
     --color-border-muted: #383838;
     --color-neutral-muted: rgb(255 255 255 / 10%);
 
-    --color-accent-fg: #a97fff;
-    --color-accent-emphasis: #7e35db;
-    --color-accent-muted: rgb(169 127 255 / 40%);
-    --color-accent-subtle: #2f115c;
+    --color-accent-fg: #ab89dd;
+    --color-accent-emphasis: #744eaa;
+    --color-accent-muted: rgb(171 137 221 / 40%);
+    --color-accent-subtle: #2b1a43;
     --color-success-fg: #6bd88e;
     --color-attention-fg: #ffb85f;
     --color-attention-muted: rgb(255 184 95 / 40%);
@@ -195,7 +195,7 @@ main .gsc-loading-image {
     --color-danger-muted: rgb(255 110 110 / 40%);
     --color-danger-subtle: #6d1313;
     --color-scale-gray-1: #383838;
-    --color-scale-blue-1: #491a8a;
+    --color-scale-blue-1: #442a67;
   }
 
   main .pagination-loader-container {
