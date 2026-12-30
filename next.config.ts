@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    // 카드가 가장 넓게 렌더되는 경우는 1열 배치의 990px이다.
+    // 이미지가 가장 넓게 렌더되는 경우는 목차가 없는 폭의 글 화면으로, 약 924px이다.
     // 고밀도 화면을 감안해도 1920을 넘는 후보는 내려받히지 않는다.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     // 정적 import의 파일명은 내용 해시를 포함하므로 장기 캐시해도

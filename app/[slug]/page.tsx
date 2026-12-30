@@ -4,9 +4,11 @@ import Link from "next/link";
 import Comments from "@/components/comments";
 import JsonLd from "@/components/json-ld";
 import PostNavigation from "@/components/post-navigation";
+import TableOfContents from "@/components/table-of-contents";
 import {
   getAdjacentPosts,
   getPost,
+  getPostHeadings,
   getPostList,
   getPostSummary,
   getRelatedPosts,
@@ -63,9 +65,10 @@ export default async function Post({
   const { slug } = await params;
 
   // dynamicParams=false라 미등록 slug는 여기 도달 전 404 — 로딩 실패는 그대로 드러낸다
-  const [post, summary, adjacentPosts, relatedPosts] = await Promise.all([
+  const [post, summary, headings, adjacentPosts, relatedPosts] = await Promise.all([
     getPost(slug),
     getPostSummary(slug),
+    getPostHeadings(slug),
     getAdjacentPosts(slug),
     getRelatedPosts(slug),
   ]);
@@ -119,6 +122,13 @@ export default async function Post({
         />
         <Comments />
       </article>
+      {headings.length > 0 && (
+        <aside className="hidden lg:block">
+          <div className="sticky top-32 max-h-[calc(100dvh-10rem)] overflow-y-auto">
+            <TableOfContents headings={headings} />
+          </div>
+        </aside>
+      )}
     </div>
   );
 }

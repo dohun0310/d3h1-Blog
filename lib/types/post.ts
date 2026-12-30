@@ -14,6 +14,12 @@ export interface Post extends PostMeta {
   Content: ComponentType;
 }
 
+export interface PostHeading {
+  id: string;
+  text: string;
+  depth: number;
+}
+
 // 검색·카드 미리보기용 — 직렬화 가능한 필드만 (컴포넌트 미포함)
 export interface PostSummary extends PostMeta {
   slug: string;
