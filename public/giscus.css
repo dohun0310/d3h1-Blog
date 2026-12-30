@@ -207,7 +207,7 @@ main .gsc-loading-image {
   }
 }
 
-/* 블로그 버튼처럼 알약 모양으로 그린다. giscus는 유틸리티 클래스를 #__next 아래로 한정하므로(.rounded-md) 같은 범위로 지정한다. */
+/* 블로그 버튼과 같은 모서리로 그린다. giscus는 유틸리티 클래스를 #__next 아래로 한정하므로(.rounded-md) 같은 범위로 지정한다. */
 #__next main .btn {
-  border-radius: 9999px;
+  border-radius: 0.375rem;
 }

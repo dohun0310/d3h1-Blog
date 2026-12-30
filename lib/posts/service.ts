@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { loadPost, readPostSummary, readSlugs } from "@/lib/utils/post";
+import { loadPost, readPostHeadings, readPostSummary, readSlugs } from "@/lib/utils/post";
 import type { Post, PostSummary } from "@/lib/types/post";
 
 export interface AdjacentPosts {
@@ -15,6 +15,9 @@ const byDateDesc = (a: Post, b: Post) =>
 
 // 게시물 하나 (요청 단위 중복 로딩 방지)
 export const getPost = cache(loadPost);
+
+// 게시물 하나의 목차
+export const getPostHeadings = cache(readPostHeadings);
 
 // 게시물 전체 목록 — 병렬 로딩 후 최신순 정렬, 검증 오류는 모아서 한 번에 보고
 export const getPostList = cache(async (): Promise<Post[]> => {

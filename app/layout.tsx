@@ -68,18 +68,15 @@ export default function RootLayout({
           href="/feed.xml"
         />
       </head>
-      <body>
+      <body className="min-h-dvh flex flex-col">
         <JsonLd data={buildSiteJsonLd()} />
         <SearchProvider>
           <Header />
           <Search />
-          <div className="mx-auto my-24 px-4 max-w-331.25
-            flex flex-col
-            md:grid grid-cols-[minmax(0,1fr)_240px] gap-x-12"
-          >
+          <main className="flex-1 mx-auto w-full max-w-256 px-5 pt-24 pb-20 lg:pt-32 lg:pb-28">
             {children}
-            <Footer />
-          </div>
+          </main>
+          <Footer />
         </SearchProvider>
       </body>
     </html>

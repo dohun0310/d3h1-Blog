@@ -1,7 +1,8 @@
 import path from "path";
 import { readdir, readFile } from "fs/promises";
-import type { Post, PostMeta, PostSummary } from "@/lib/types/post";
+import type { Post, PostHeading, PostMeta, PostSummary } from "@/lib/types/post";
 import { toExcerpt, toPlainText } from "@/lib/utils/text";
+import { readHeadings } from "@/lib/utils/headings";
 import { validatePostMeta } from "@/lib/utils/meta";
 
 const POSTS_DIR = path.resolve(process.cwd(), "posts");
@@ -36,6 +37,11 @@ export async function readTeaserPath(slug: string): Promise<string> {
     throw new Error(`[${slug}] post.mdx에서 \`import teaser from "./..."\` 문을 찾지 못했습니다`);
   }
   return path.join(POSTS_DIR, slug, match[1]);
+}
+
+// 글 화면의 목차용 제목 목록
+export async function readPostHeadings(slug: string): Promise<PostHeading[]> {
+  return readHeadings(await readFile(path.join(POSTS_DIR, slug, "post.mdx"), "utf-8"));
 }
 
 // 원문 → 플레인 텍스트/발췌 (검색·미리보기용)
