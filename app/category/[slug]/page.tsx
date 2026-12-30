@@ -57,14 +57,10 @@ export default async function Category({
   const filteredPosts = posts.filter((post) => post.category === category.label);
 
   return (
-    <div className="mx-auto w-full max-w-247.5
-      flex flex-col gap-4"
-    >
-      <h1 className="text-2xl font-bold lg:text-3xl">
-        {category.label}
-      </h1>
-
-      <PostList posts={filteredPosts} selectedCategory={category.label} />
-    </div>
+    <PostList
+      title={category.label}
+      posts={filteredPosts}
+      selectedCategory={category.label}
+    />
   );
 }

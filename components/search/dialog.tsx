@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback } from "react";
 import { Icon } from "@dohun0310/components/icon";
 import { Dialog, DialogContent, DialogTitle } from "@dohun0310/components/dialog";
 import { Button } from "@dohun0310/components/button";
-import { blogButtonProps } from "@/lib/utils/button";
 import PostCard from "@/components/post-card";
 import type { SearchIndexEntry } from "@/lib/types/post";
 import useSearchDialog from "@/lib/hooks/use-search";
@@ -118,7 +117,7 @@ export default function Search() {
             <p className="text-xs lg:text-sm text-center">
               문제가 발생했습니다
             </p>
-            <Button onClick={loadDocs} {...blogButtonProps({ size: "small" })}>
+            <Button onClick={loadDocs} size="sm">
               다시 시도
             </Button>
           </div>
@@ -138,10 +137,7 @@ export default function Search() {
                     onClick={() => navigateToPost(post.slug)}
                     onMouseEnter={() => handleMouseEnterItem(index)}
                   >
-                    <PostCard
-                      post={post}
-                      variant="compact"
-                    />
+                    <PostCard post={post} />
                   </button>
                 ))}
                 {hasMore && (
@@ -150,7 +146,7 @@ export default function Search() {
                   >
                     <Button
                       onClick={handleLoadMore}
-                      {...blogButtonProps({ size: "medium" })}
+                      variant="outline"
                     >
                       더보기
                     </Button>
