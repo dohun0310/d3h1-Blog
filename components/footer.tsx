@@ -1,45 +1,45 @@
 import { Icon } from "@dohun0310/components/icon";
 import { Button } from "@dohun0310/components/button";
-import { blogButtonProps } from "@/lib/utils/button";
 import { siteConfig } from "@/lib/data/site";
 
 export default function Footer() {
   return (
-    <footer className="w-full max-w-60 mx-auto pt-4 lg:pt-12
-      flex flex-col items-center gap-8
-      static md:sticky md:top-24 md:self-start"
-    >
-      <div className="w-full flex items-center justify-center gap-4 lg:justify-between">
-        {siteConfig.socials.map((link) => (
-          <Button
-            key={link.name}
-            asChild
-            {...blogButtonProps({ size: "small", variant: "linear", className: "p-2" })}
-          >
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.name}
-            >
-              <Icon
-                name={link.name}
-                className="size-5"
-              />
-            </a>
-          </Button>
-        ))}
+    <footer className="border-t border-gray-100 dark:border-gray-800">
+      <div className="mx-auto w-full max-w-256 px-5 py-6
+        flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="flex flex-col gap-2 sm:flex-row sm:gap-5 text-sm text-gray-600 dark:text-gray-400">
+          <p>{siteConfig.copyright}</p>
+          <ul className="flex gap-5">
+            {siteConfig.policies.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-foreground"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex gap-1 -ml-2 sm:ml-0 sm:-mr-2">
+          {siteConfig.socials.map((link) => (
+            <Button key={link.name} asChild variant="ghost" size="icon">
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.name}
+              >
+                <Icon name={link.name} className="size-5" />
+              </a>
+            </Button>
+          ))}
+        </div>
       </div>
-      <div className="w-full max-w-80 md:max-w-40
-        bg-gray-400 dark:bg-gray-700 object-contain
-        aspect-32/5 md:aspect-1/3.75
-        [@media(min-width:674px)_and_(max-height:867px)_and_(min-height:401px)]:aspect-6/5
-        [@media(min-width:674px)_and_(max-height:400px)_and_(min-height:318px)]:aspect-32/10
-        [@media(min-width:674px)_and_(max-height:317px)]:aspect-32/5"
-      />
-      <p className="text-xs lg:text-sm text-gray-500 dark:text-gray-400">
-        {siteConfig.copyright}
-      </p>
     </footer>
   )
 }
