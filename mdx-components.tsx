@@ -26,19 +26,19 @@ function HeadingAnchor({ id }: { id?: string }) {
 const components: MDXComponents = {
   // Headings
   h1: ({ children, ...props }: HeadingProps) => (
-    <h1 className="group relative text-2xl lg:text-3xl font-bold mt-6 scroll-mt-20" {...props}>
+    <h1 className="group relative text-2xl lg:text-[1.75rem]/snug font-bold tracking-tight mt-12 lg:mt-14 scroll-mt-20" {...props}>
       <HeadingAnchor id={props.id} />
       {children}
     </h1>
   ),
   h2: ({ children, ...props }: HeadingProps) => (
-    <h2 className="group relative text-xl lg:text-2xl font-bold mt-6 scroll-mt-20" {...props}>
+    <h2 className="group relative text-xl lg:text-2xl font-bold mt-10 lg:mt-12 scroll-mt-20" {...props}>
       <HeadingAnchor id={props.id} />
       {children}
     </h2>
   ),
   h3: ({ children, ...props }: HeadingProps) => (
-    <h3 className="group relative text-lg lg:text-xl font-bold mt-6 scroll-mt-20" {...props}>
+    <h3 className="group relative text-lg lg:text-xl font-bold mt-8 scroll-mt-20" {...props}>
       <HeadingAnchor id={props.id} />
       {children}
     </h3>
@@ -46,13 +46,14 @@ const components: MDXComponents = {
 
   // Text
   p: ({ children, ...props }) => (
-    <p className="text-sm lg:text-base mt-4" {...props}>
+    <p className="text-base/[1.8] lg:text-[1.0625rem]/[1.8] mt-5" {...props}>
       {children}
     </p>
   ),
   a: ({ children, ...props }) => (
     <a
-      className="text-blue-500"
+      className="text-purple-600 dark:text-purple-400 underline decoration-1 underline-offset-4
+        decoration-purple-300 dark:decoration-purple-700 hover:decoration-current"
       {...props}
     >
       {children}
@@ -72,9 +73,8 @@ const components: MDXComponents = {
   // Blockquote
   blockquote: ({ children, ...props }) => (
     <blockquote
-      className="mb-4 px-4 rounded-xs
-        border-l-4 border-l-purple-500
-        bg-gray-100 dark:bg-gray-800"
+      className="my-6 pl-5 border-l-2 border-l-purple-600 dark:border-l-purple-400
+        [&>p:first-child]:mt-0"
       {...props}
     >
       {children}
@@ -100,7 +100,7 @@ const components: MDXComponents = {
   ),
   li: ({ children, ...props }) => (
     <li
-      className="my-1 text-sm lg:text-base"
+      className="my-1 text-base/[1.8] lg:text-[1.0625rem]/[1.8]"
       {...props}
     >
       {children}
@@ -150,7 +150,7 @@ const components: MDXComponents = {
 
   // Horizontal Rule
   hr: () => (
-    <hr className="border-0.5 border-gray-100 dark:border-gray-800 mt-1 mb-6" />
+    <hr className="mt-3 mb-6 border-gray-100 dark:border-gray-800" />
   ),
 
   // Images
@@ -160,11 +160,8 @@ const components: MDXComponents = {
       <Image
         src={src}
         alt={alt ?? ""}
-        sizes="(max-width: 674px) 100vw,
-              (max-width: 964px) calc(100vw - 320px),
-              (max-width: 1310px) calc(100vw - 448px),
-              862px"
-        className="w-full h-auto"
+        sizes="(min-width: 60.25rem) 736px, 100vw"
+        className="w-full h-auto rounded-lg"
         fetchPriority="low"
         {...props}
       />
@@ -172,7 +169,7 @@ const components: MDXComponents = {
       <img
         src={src}
         alt={alt}
-        className="w-full h-auto"
+        className="w-full h-auto rounded-lg"
         fetchPriority="low"
         {...props}
       />
