@@ -57,10 +57,14 @@ export default async function Category({
   const filteredPosts = posts.filter((post) => post.category === category.label);
 
   return (
-    <PostList
-      title={category.label}
-      posts={filteredPosts}
-      selectedCategory={category.label}
-    />
+    <>
+      <h1 className="text-[1.75rem]/snug lg:text-4xl/snug font-bold tracking-tight">
+        {category.label}
+      </h1>
+      <p className="mt-2 mb-8 lg:mb-10 text-gray-600 dark:text-gray-400">
+        글 {filteredPosts.length}편
+      </p>
+      <PostList posts={filteredPosts} selectedCategory={category.label} />
+    </>
   );
 }

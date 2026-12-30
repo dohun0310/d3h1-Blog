@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@dohun0310/components/styles.css";
 @source not "../node_modules/@dohun0310/components/dist/components";
-@source "../node_modules/@dohun0310/components/dist/components/ui/{button,dialog,icon,logo}.js";
+@source "../node_modules/@dohun0310/components/dist/components/ui/{button,calendar,checkbox,dialog,icon,logo,slider,switch,toggle}.js";
 
 /* 공용 패키지의 --font-sans가 이 변수를 먼저 쓰므로, pretendard 패키지가 등록한 글꼴 이름을 넘긴다. */
 :root {
