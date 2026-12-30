@@ -5,6 +5,11 @@ export interface SocialLink {
   href: string;
 }
 
+export interface PolicyLink {
+  label: string;
+  href: string;
+}
+
 export interface SiteConfig {
   url: string;
   name: string;
@@ -14,6 +19,7 @@ export interface SiteConfig {
     lastName: string;
   };
   copyright: string;
+  policies: PolicyLink[];
   socials: SocialLink[];
   giscus: {
     repo: `${string}/${string}`;
@@ -42,6 +48,10 @@ export const siteConfig: SiteConfig = {
     lastName: "김",
   },
   copyright: `© 2023-${new Date().getFullYear()} d3h1. 모든 권리 보유.`,
+  policies: [
+    { label: "이용약관", href: "https://policy.d3h1.com/terms" },
+    { label: "개인정보 처리방침", href: "https://policy.d3h1.com/privacy" },
+  ],
   socials: [
     { name: "instagram", href: "https://www.instagram.com/dohun0310/" },
     { name: "facebook", href: "https://www.facebook.com/dohun0310/" },

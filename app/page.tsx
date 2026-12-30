@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import HomeBanner from "@/components/home-banner";
 import PostList from "@/components/post-list/list";
 import { siteConfig } from "@/lib/data/site";
 import { getPostSummaries } from "@/lib/posts/service";
+import { getLatestMonthDays } from "@/lib/utils/date";
 
 export const metadata: Metadata = {
   alternates: {
@@ -13,15 +15,12 @@ export default async function Home() {
   const posts = await getPostSummaries();
 
   return (
-    <div className="mx-auto w-full max-w-247.5
-      flex flex-col gap-4"
-    >
+    <>
       <h1 className="sr-only">{siteConfig.description}</h1>
-      <h2 className="text-2xl font-bold lg:text-3xl">
-        홈
-      </h2>
-      
-      <PostList posts={posts} />
-    </div>
+      <HomeBanner postDays={getLatestMonthDays(posts.map(({ date }) => date))} />
+      <div className="mt-4 lg:mt-6">
+        <PostList posts={posts} />
+      </div>
+    </>
   );
 }

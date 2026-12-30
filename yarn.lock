@@ -3648,6 +3648,7 @@ __metadata:
     "@types/react-dom": "npm:19.3.0"
     eslint: "npm:9.39.5"
     eslint-config-next: "npm:16.5.1"
+    github-slugger: "npm:^2.0.0"
     next: "npm:16.5.1"
     pretendard: "npm:^1.3.9"
     react: "npm:19.3.1"
