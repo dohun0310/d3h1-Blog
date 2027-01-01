@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Comments from "@/components/comments";
 import JsonLd from "@/components/json-ld";
+import PostAuthor from "@/components/post-author";
 import PostNavigation from "@/components/post-navigation";
 import TableOfContents from "@/components/table-of-contents";
 import {
@@ -115,6 +116,7 @@ export default async function Post({
         >
           <Content />
         </div>
+        <PostAuthor className="mt-16 flex items-center gap-4" />
         <PostNavigation
           previous={adjacentPosts.previous}
           next={adjacentPosts.next}

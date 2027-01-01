@@ -17,6 +17,8 @@ export interface SiteConfig {
   author: {
     firstName: string;
     lastName: string;
+    email: string;
+    resume: string;
   };
   copyright: string;
   policies: PolicyLink[];
@@ -46,6 +48,8 @@ export const siteConfig: SiteConfig = {
   author: {
     firstName: "도훈",
     lastName: "김",
+    email: "d3h1@d3h1.com",
+    resume: "https://resume.d3h1.com",
   },
   copyright: `© 2023-${new Date().getFullYear()} d3h1. 모든 권리 보유.`,
   policies: [
