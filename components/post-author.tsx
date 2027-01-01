@@ -7,7 +7,7 @@ const linkClassName = "py-2 font-medium text-purple-600 dark:text-purple-400 hov
 export default function PostAuthor({ className }: { className: string }) {
   return (
     <div className={className}>
-      <span className="block shrink-0 size-22 overflow-hidden rounded-xl">
+      <span className="block shrink-0 size-22 lg:size-24 overflow-hidden rounded-xl">
         {/* 원본에서는 인물이 작게 보이므로 상반신이 보이도록 확대한다. 이름이 옆에 있으므로 alt는 비워 둔다. */}
         <Image
           src={profile.src}
@@ -18,7 +18,7 @@ export default function PostAuthor({ className }: { className: string }) {
         />
       </span>
       <div>
-        <p className="text-lg font-bold">{authorName}</p>
+        <p className="text-lg lg:text-base font-bold">{authorName}</p>
         <p className="flex gap-5 text-sm">
           <a
             href={siteConfig.author.resume}
