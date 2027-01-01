@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Comments from "@/components/comments";
 import JsonLd from "@/components/json-ld";
+import PostAuthor from "@/components/post-author";
 import PostNavigation from "@/components/post-navigation";
 import TableOfContents from "@/components/table-of-contents";
 import {
@@ -77,9 +78,9 @@ export default async function Post({
   const categorySlug = categories.find(({ label }) => label === category)?.slug;
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_12.5rem] lg:gap-12">
-      <article className="min-w-0 break-keep">
-        <JsonLd data={buildPostJsonLd(summary)} />
+    <article className="break-keep lg:grid lg:grid-cols-[minmax(0,1fr)_12.5rem] lg:gap-x-12">
+      <JsonLd data={buildPostJsonLd(summary)} />
+      <header className="min-w-0">
         <h1 className="text-[1.75rem]/snug lg:text-4xl/snug font-bold tracking-tight text-pretty">
           {title}
         </h1>
@@ -104,6 +105,13 @@ export default async function Post({
           fetchPriority="high"
           preload
         />
+      </header>
+      {/* 글쓴이와 목차는 함께 고정되어 있다가, 티저 사진의 아래 끝이 링크 글자의 아래 끝까지 올라오면
+          글쓴이가 티저 사진과 함께 올라가 헤더 뒤로 동시에 사라진다. -mb-3은 링크 글자 아래의 빈 공간이다. */}
+      <div className="hidden lg:block -mb-3">
+        <PostAuthor className="sticky top-32 flex flex-col gap-3" />
+      </div>
+      <div className="min-w-0">
         <div className="mt-8 lg:mt-10
             [&_pre]:py-5 [&_pre]:my-6
             [&_pre::-webkit-scrollbar]:hidden [&_pre]:overflow-x-auto
@@ -115,20 +123,26 @@ export default async function Post({
         >
           <Content />
         </div>
+        <PostAuthor className="mt-16 flex items-center gap-4 lg:hidden" />
         <PostNavigation
           previous={adjacentPosts.previous}
           next={adjacentPosts.next}
           relatedPosts={relatedPosts}
         />
         <Comments />
-      </article>
+      </div>
       {headings.length > 0 && (
-        <aside className="hidden lg:block">
-          <div className="sticky top-32 max-h-[calc(100dvh-10rem)] overflow-y-auto">
+        <aside className="hidden lg:block print:hidden -mt-400 pointer-events-none">
+          {/* sticky는 부모 영역을 벗어나지 못하므로, 목차가 티저 사진 옆까지 올라올 수 있게 영역을 위로 늘린다.
+              늘린 높이(400)에 글쓴이와의 간격(6)과 위의 -mb-3(3)을 더한 만큼 비워 두면 목차가 글쓴이를 바로 뒤따른다.
+              목차의 처음 위치는 bottom-0과 높이로 정해진다. 20rem은 top-32(8rem), 글쓴이 높이(10.5rem), 간격(1.5rem)의 합이므로
+              글쓴이의 크기를 바꾸면 함께 바꿔야 한다. */}
+          <div className="h-409" />
+          <div className="sticky top-32 bottom-0 h-[calc(100dvh-20rem)] overflow-y-auto pointer-events-auto">
             <TableOfContents headings={headings} />
           </div>
         </aside>
       )}
-    </div>
+    </article>
   );
 }
